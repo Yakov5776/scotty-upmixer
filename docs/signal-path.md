@@ -24,6 +24,10 @@ For each side the square root of its remaining power fraction gives a direct amp
 
 The ratio of right to left direct power sets the horizontal lookup coordinate. A leak term blends some total power back into both sides of that ratio. The processor maps −40 to +40 dB onto 81 columns and the absolute cross-phase from 0° to 180° onto 91 rows. Lookup uses the nearest cell and mirrors the ratio coordinate for the left side.
 
+![Front and surround lookup gains by power ratio and cross-phase](figures/steering-grids.png)
+
+Read upward at 0 dB to follow a bin with equal power on both sides. As phase moves from 0° to 180°, the stored front gain falls from 1.00 to 0.13 and the surround gain rises from 0.01 to 0.73. These are the raw grids used by Movie. The following stages determine the final speaker levels.
+
 General derives a center gain surface from phase and level agreement. A balanced, in-phase bin receives the largest center gain. The processor smooths six target gains over frequency and time, applies the front gains independently, and sums the two center contributions with a factor of 1/√2. Smoothing reduces abrupt changes in image position between frames.
 
 Movie enables a second center algorithm. After front steering it forms the complex front sum, estimates a shared component using a quadratic root and weights it by the phase agreement between the fronts. It subtracts this component from both fronts and sends √2 times the extracted component to center, with the preset center trim. Movie also enables table-steered surround and raises the ambient amount from 0.5 to 0.8. [Processing and lookup code](../audio/scotty/scotty_stft_upmixer.cpp)
